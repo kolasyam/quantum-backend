@@ -7,13 +7,13 @@ const registerUser = asyncHandler(async (req, res) => {
   const userExists = await User.findOne({ email });
 
   if (userExists) {
-    res.status(400);
-    throw new Error("User already exists");
+        return res.status(400).json({ message: "User already exists" });
+
   }
 
   if (password < 6) {
-    res.status(400);
-    throw new Error("Password must be greater than 6");
+      return res.status(400).json({ message: "Password must be greater than 6" });
+
   }
   const user = await User.create({
     name,
