@@ -1,6 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const User = require("../model/User");
-
+const axios = require("axios");
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email,dob, password } = req.body;
 
@@ -21,7 +21,15 @@ const registerUser = asyncHandler(async (req, res) => {
     dob,
     password,
   });
-
+  await axios.post("https://syam2004.app.n8n.cloud/webhook/abf65ff1-2e58-439d-8033-219e45b56443", {
+      name: user.name,
+      email: user.email,
+      signupDate: new Date(),
+    },
+    {
+    headers: { "Content-Type": "application/json" }
+  }
+  );
   if (user) {
     res.status(201).json({
       _id: user._id,
